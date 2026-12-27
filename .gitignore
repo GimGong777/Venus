@@ -1,0 +1,17 @@
+# 构建产物
+target/
+# Java 语言服务器（VS Code / Eclipse JDT LS）的编译输出与元数据，不参与构建
+bin/
+.project
+.classpath
+.settings/
+# 运行时数据
+data/
+logs/
+*.log
+# IDE
+.idea/
+*.iml
+.vscode/
+# e2e 运行产物
+.e2e/

@@ -1,0 +1,17 @@
+# 生产 profile（--spring.profiles.active=prod）：关闭接口文档，日志输出 JSON（ECS）格式。
+# 启动校验见 ProdStartupValidator：JWT_SECRET、ADMIN_PASSWORD 必须显式配置。
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+venus:
+  bootstrap:
+    # 置空默认值：未配置 ADMIN_PASSWORD 时拒绝启动
+    admin-password: ${ADMIN_PASSWORD:}
+
+logging:
+  structured:
+    format:
+      console: ecs

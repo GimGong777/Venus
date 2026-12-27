@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.venus</groupId>
+        <artifactId>venus</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>venus-auth</artifactId>
+    <name>venus-auth</name>
+    <description>认证与权限：登录接口、JWT 签发与校验、安全过滤链、组织/项目访问校验、初始管理员与生产启动校验</description>
+
+    <dependencies>
+        <!-- 只依赖 common：用户/项目/组织数据经 io.venus.auth.spi 的端口由 venus-system 提供，
+             这样 system 可以依赖 auth（实现端口、调用权限校验）而不形成循环依赖 -->
+        <dependency>
+            <groupId>io.venus</groupId>
+            <artifactId>venus-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+</project>

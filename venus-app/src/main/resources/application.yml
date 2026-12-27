@@ -1,0 +1,104 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: venus
+  datasource:
+    # createDatabaseIfNotExist：首次启动自动建库
+    url: ${DB_URL:jdbc:mysql://localhost:3306/venus?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      continue-on-error: false
+  mvc:
+    problemdetails:
+      enabled: false
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          # 静态资源协商缓存：index.html 不被强缓存，未变化的 assets 返回 304
+          no-cache: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+venus:
+  jwt:
+    secret: ${JWT_SECRET:venus-dev-secret-change-me-32chars}
+    ttl: 12h
+  # 前后端各自启动：允许的前端来源（逗号分隔，支持通配）
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173}
+  bootstrap:
+    admin-username: ${ADMIN_USERNAME:admin}
+    admin-password: ${ADMIN_PASSWORD:admin123}
+  execution:
+    connect-timeout: 5s
+    request-timeout: 30s
+    max-timeout: 120s
+    max-response-bytes: 1048576
+    max-store-bytes: 65536
+    max-items-per-task: 500
+    max-steps-per-scenario: 100
+    retention-days: 30
+    block-private-network: false
+    dispatcher-interval: 2000
+  ui:
+    runtime-dir: ./data/e2e/runtime          # e2e 运行时；用例工作区在其 workspaces/ 下
+    node-bin: node                            # Node 可执行文件（^22.22.3 或 >=24.8.0）
+    timeout: 10s                              # 默认步骤超时（actionTimeout / assertionTimeout）
+    max-timeout: 60s
+    case-timeout: 120s                        # 默认单用例总超时
+    max-case-timeout: 300s
+    max-steps-per-case: 100
+    lock-wait: 30s                            # 获取 UI 执行锁的等待时间
+    max-variables-bytes: 32768                # 用例变量序列化上限（经环境变量注入）
+    screenshot-dir: ./data/screenshots
+    max-screenshot-bytes: 2097152
+    locale: zh-CN
+    timezone: Asia/Shanghai
+    loopback-forward:
+      enabled: true                           # 非回环 HTTP 被测地址经 127.0.0.1 转发
+    agent:
+      enabled: false                          # 是否允许 AI 步骤
+      provider: anthropic                     # anthropic / openai-compatible
+      base-url: ${VENUS_LLM_BASE_URL:}        # 模型端点
+      model: ${VENUS_LLM_MODEL:}              # 模型 ID
+      api-key: ${VENUS_LLM_API_KEY:}          # 只经环境变量传给子进程，不写文件
+      system: "你是严谨的测试执行员，按目标操作页面并核对结果。"
+      context: []                             # 默认屏面说明，用例可用 agentContext 追加
+      max-steps: 25
+      max-model-calls: 25
+      cache: read-write                       # read-write / read-only / off
+      strict-cache: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    io.venus: INFO

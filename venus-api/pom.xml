@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.venus</groupId>
+        <artifactId>venus</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>venus-api</artifactId>
+    <name>venus-api</name>
+    <dependencies>
+        <dependency>
+            <groupId>io.venus</groupId>
+            <artifactId>venus-system</artifactId>
+        </dependency>
+    </dependencies>
+</project>
